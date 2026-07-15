@@ -1,0 +1,22 @@
+# Configuration for the Iris Classification project.
+
+data:
+  source: "sklearn_builtin"   # dataset loaded via sklearn.datasets.load_iris, no file needed
+
+features:
+  columns: ["sepal_length", "sepal_width", "petal_length", "petal_width"]
+  target_col: "species"
+
+split:
+  test_size: 0.2
+  random_state: 0
+
+models:
+  knn:
+    n_neighbors: 11
+    p: 2
+    metric: "euclidean"
+
+output:
+  model_path: "models/best_model.pkl"
+  figures_path: "reports/figures"
